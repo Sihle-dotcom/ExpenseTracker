@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --green: #00C896;
+  --green-dark: #00a87e;
+  --green-light: #e6faf5;
+  --navy: #0d1b2a;
+  --dark: #1a2b3c;
+  --mid: #5a7184;
+  --light: #f0f4f8;
+  --white: #ffffff;
+  --danger: #ff4d6d;
+  --card-shadow: 0 4px 24px rgba(13,27,42,0.08);
+  --radius: 20px;
+  --radius-sm: 12px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--light);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px 60px;
+  color: var(--navy);
+}
+
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+/* Balance Container */
+.Balance-container {
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--dark) 100%);
+  border-radius: var(--radius);
+  padding: 32px 28px 28px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 32px rgba(0,200,150,0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.Balance-container::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  background: var(--green);
+  border-radius: 50%;
+  opacity: 0.12;
+}
+
+.Balance-container::after {
+  content: '';
+  position: absolute;
+  bottom: -30px;
+  left: -20px;
+  width: 100px;
+  height: 100px;
+  background: var(--green);
+  border-radius: 50%;
+  opacity: 0.07;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.5);
+  white-space: nowrap;
+}
+
+.input-group input {
+  flex: 1;
+  background: rgba(255,255,255,0.10);
+  border: 1.5px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--white);
+  outline: none;
+  transition: border 0.2s;
+}
+
+.input-group input::placeholder {
+  color: rgba(255,255,255,0.35);
+}
+
+.input-group input:focus {
+  border-color: var(--green);
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 20px;
+}
+
+.container button {
+  background: var(--green);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 24px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.container button:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+.container button:active {
+  transform: translateY(0);
+}
+
+.Balance-container p {
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.currentBalance {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  display: block;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Expense Container */
+.Expense-container {
+  width: 100%;
+  max-width: 420px;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.input-container label,
+.Expense-container > label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mid);
+}
+
+.input-container input {
+  background: var(--light);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--navy);
+  outline: none;
+  transition: border 0.2s, background 0.2s;
+  width: 100%;
+}
+
+.input-container input:focus {
+  border-color: var(--green);
+  background: var(--green-light);
+}
+
+.Expense-container select {
+  background: var(--light);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 12px 40px 12px 16px;
+  font-size: 0.95rem;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--navy);
+  outline: none;
+  cursor: pointer;
+  width: 100%;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a7184' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  transition: border 0.2s;
+}
+
+.Expense-container select:focus {
+  border-color: var(--green);
+  background-color: var(--green-light);
+}
+
+#amountErr,
+#descErr {
+  font-size: 0.78rem;
+  color: var(--danger);
+  font-weight: 500;
+  min-height: 16px;
+}
+
+.btn-container button {
+  width: 100%;
+  background: var(--green);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-container button:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+.btn-container button:active {
+  transform: translateY(0);
+}
+
+/* Expense List */
+#expenseList {
+  width: 100%;
+  max-width: 420px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#expenseList li {
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  box-shadow: var(--card-shadow);
+  font-size: 0.9rem;
+  color: var(--navy);
+  border-left: 4px solid var(--green);
+  animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
